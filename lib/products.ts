@@ -14,6 +14,8 @@ export type Product = {
   image: string;
   hover?: string;
   gallery: string[];
+  /** photos per colour name; the page switches to them when that colour is picked */
+  colorGallery?: Record<string, string[]>;
   badge?: string;
   colors: Color[];
   sizes: string[];
@@ -37,7 +39,7 @@ export const products: Product[] = [
     launch: 79,
     image: "/img/tee.jpg",
     hover: "/img/tee-model.jpg",
-    gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/tee-back.jpg", "/img/d-label.jpg"],
+    gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/d-label.jpg"],
     badge: "חדש",
     colors: [BLACK, CREAM],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
@@ -88,6 +90,11 @@ export const products: Product[] = [
     image: "/img/slash-grey-front.jpg",
     hover: "/img/slash-grey-back.jpg",
     gallery: ["/img/slash-grey-front.jpg", "/img/slash-grey-back.jpg", "/img/slash-white-front.jpg", "/img/slash-white-back.jpg", "/img/slash-black-front.jpg", "/img/slash-black-back.jpg", "/img/slash-collection.jpg"],
+    colorGallery: {
+      "אפור דהוי": ["/img/slash-grey-front.jpg", "/img/slash-grey-back.jpg", "/img/slash-collection.jpg"],
+      "לבן": ["/img/slash-white-front.jpg", "/img/slash-white-back.jpg", "/img/slash-collection.jpg"],
+      "שחור": ["/img/slash-black-front.jpg", "/img/slash-black-back.jpg", "/img/slash-collection.jpg"],
+    },
     badge: "DROP 02",
     colors: [{ name: "אפור דהוי", hex: "#4a4a4a" }, { name: "לבן", hex: "#ECECEA" }, { name: "שחור", hex: "#111111" }],
     sizes: ["S", "M", "L", "XL", "XXL"],

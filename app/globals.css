@@ -293,3 +293,4 @@ html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
 .card .ph.contain{background:#808080}.card .ph.contain img{object-fit:contain}
 .d3-hero{width:100%;border-radius:18px;display:block}
 .gal.contain .gal-main{aspect-ratio:640/404;align-self:start}.gal.contain .gal-main img{height:100%}
+.gal-note{position:absolute;inset-inline:12px;bottom:12px;background:rgba(17,17,17,.82);color:#F7F3EC;font-size:14px;padding:8px 12px;border-radius:10px;text-align:center}

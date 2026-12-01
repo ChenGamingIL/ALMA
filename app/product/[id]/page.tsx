@@ -5,6 +5,7 @@ import { products, getProduct } from "@/lib/products";
 import { Options } from "@/components/ProductCard";
 import ProductCard from "@/components/ProductCard";
 import Gallery from "@/components/Gallery";
+import ColorScope from "@/components/ColorScope";
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -21,8 +22,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   return (
     <div className="pdl"><div className="page">
       <div className="crumbs"><Link href="/">בית</Link> / <Link href="/#shop">קולקציה</Link> / {p.name}</div>
-      <div className="pd">
-        <Gallery images={p.gallery} alt={`${p.name} של ALMA`} badge={p.badge} contain={p.fit === "contain"} />
+      <ColorScope initial={p.colors[0].name}><div className="pd">
+        <Gallery images={p.gallery} alt={`${p.name} של ALMA`} badge={p.badge} contain={p.fit === "contain"} byColor={p.colorGallery} photoColor={p.colors[0].name} />
         <div style={{ display: "grid", gap: 16 }}>
           <span className="eyebrow">{p.badge === "DROP 02" ? "DROP 02 · PRE-ORDER" : "ALMA ESSENTIALS"}{p.compareAt && p.compareAt > p.price ? ` · מחיר השקה` : ""}</span>
           <h1>{p.name}</h1>
@@ -41,7 +42,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <ul className="specs">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>
           <p className="small" style={{ margin: 0 }}>משלוח 3–5 ימי עסקים · חינם מעל ₪299 · החלפה תוך 14 יום. הגזרה אוברסייז: בין מידות? קחו את הקטנה.</p>
         </div>
-      </div>
+      </div></ColorScope>
       <div className="band" style={{ paddingBottom: 0 }}>
         <h2 style={{ marginBottom: 24 }}>עוד מהקולקציה</h2>
         <div className="grid">{more.map((x) => <ProductCard key={x.id} p={x} />)}</div>

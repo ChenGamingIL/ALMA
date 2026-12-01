@@ -3,10 +3,14 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Product } from "@/lib/products";
 import { useCart } from "./CartProvider";
+import { useColorScope } from "./ColorScope";
 
 export function Options({ p, big }: { p: Product; big?: boolean }) {
   const { add } = useCart();
-  const [color, setColor] = useState(p.colors[0].name);
+  const scope = useColorScope();
+  const [own, setOwn] = useState(p.colors[0].name);
+  const color = big && scope ? scope.color : own;
+  const setColor = big && scope ? scope.setColor : setOwn;
   const [size, setSize] = useState(p.sizes[Math.min(1, p.sizes.length - 1)]);
   return (
     <>
