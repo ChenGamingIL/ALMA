@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { type Product, hasPhotos, imageFor, firstColor } from "@/lib/products";
+import { type Product, imageFor, firstColor } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import { useColorScope } from "./ColorScope";
 
@@ -17,16 +17,11 @@ export function Options({ p, big, color: cardColor, setColor: setCardColor }: {
   return (
     <>
       <div className="opts" aria-label="צבע">
-        {p.colors.map((c) => {
-          const ready = hasPhotos(p, c.name);
-          return (
-            <button key={c.name} className={ready ? "sw" : "sw soon"} aria-pressed={color === c.name} disabled={!ready}
-              aria-label={ready ? c.name : `${c.name} · בקרוב`} title={ready ? c.name : `${c.name} · בקרוב`}
-              style={{ background: c.hex }} onClick={() => setColor(c.name)} />
-          );
-        })}
-        <span className="small" style={{ alignSelf: "center", marginInlineStart: 6 }}>{color}
-          {p.colors.some((c) => !hasPhotos(p, c.name)) && <> · עוד צבעים בקרוב</>}</span>
+        {p.colors.map((c) => (
+          <button key={c.name} className="sw" aria-pressed={color === c.name} aria-label={c.name} title={c.name}
+            style={{ background: c.hex }} onClick={() => setColor(c.name)} />
+        ))}
+        <span className="small" style={{ alignSelf: "center", marginInlineStart: 6 }}>{color}</span>
       </div>
       <div className="opts" aria-label="מידה">
         {p.sizes.map((s) => (
