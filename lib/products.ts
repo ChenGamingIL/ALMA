@@ -1,0 +1,73 @@
+export type Color = { name: string; hex: string };
+export type Product = {
+  id: string;
+  name: string;
+  short: string;
+  description: string;
+  price: number;
+  compareAt?: number;
+  image: string;
+  badge?: string;
+  colors: Color[];
+  sizes: string[];
+  specs: string[];
+};
+
+const BLACK = { name: "שחור", hex: "#111111" };
+const CREAM = { name: "קרם", hex: "#EFE6D6" };
+
+export const products: Product[] = [
+  {
+    id: "tee",
+    name: "טישרט אוברסייז",
+    short: "100% כותנה 240 גרם · רקמה בחזה",
+    description:
+      "הטישרט שתלבשו הכי הרבה. כותנה כבדה ורכה, גזרה אוברסייז עם כתפיים נמוכות, ורקמת //♥ קטנה בצד שמאל של החזה.",
+    price: 99,
+    image: "/img/tee.jpg",
+    badge: "חדש",
+    colors: [BLACK, CREAM],
+    sizes: ["S", "M", "L", "XL"],
+    specs: ["100% כותנה, 240 גרם", "גזרה אוברסייז", "רקמה, לא הדפס", "תווית צוואר רקומה"],
+  },
+  {
+    id: "hoodie",
+    name: "הודי אוברסייז",
+    short: "100% כותנה 400 גרם · פנים מוברש",
+    description:
+      "הודי כבד עם פנים מוברש ורך. רקמת //♥ בחזה ו-ALMA קטן על השרוול. נשאר בצורה גם אחרי הרבה כביסות.",
+    price: 219,
+    image: "/img/hoodie.jpg",
+    badge: "חדש",
+    colors: [CREAM, BLACK],
+    sizes: ["S", "M", "L", "XL"],
+    specs: ["100% כותנה, 400 גרם", "פנים מוברש", "כיס קנגורו", "רקמה בחזה ובשרוול"],
+  },
+  {
+    id: "cap",
+    name: "כובע מצחייה",
+    short: "100% כותנה · רקמה מלפנים",
+    description: "כובע Dad cap רך עם רקמת //♥ מלפנים ואבזם מתכוונן מאחור.",
+    price: 79,
+    image: "/img/cap.jpg",
+    colors: [BLACK, CREAM],
+    sizes: ["מידה אחת"],
+    specs: ["100% כותנה", "אבזם מתכוונן", "רקמה מלפנים"],
+  },
+  {
+    id: "couple-set",
+    name: "הסט הזוגי",
+    short: "2 טישרטים, שחור וקרם · אריזת מתנה",
+    description:
+      "שני טישרטים, אחד שחור ואחד קרם. אחד בשבילך ואחד בשביל הקו השני שלך. מגיע באריזת מתנה עם כרטיס אישי.",
+    price: 179,
+    compareAt: 198,
+    image: "/img/tee.jpg",
+    badge: "מתנה",
+    colors: [{ name: "שחור + קרם", hex: "linear-gradient(90deg,#111 50%,#EFE6D6 50%)" }],
+    sizes: ["S+S", "M+M", "L+L", "S+M", "M+L", "L+XL"],
+    specs: ["2 טישרטים 240 גרם", "אריזת מתנה", "כרטיס Two lines. One heart."],
+  },
+];
+
+export const getProduct = (id: string) => products.find((p) => p.id === id);

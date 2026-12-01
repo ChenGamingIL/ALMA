@@ -1,0 +1,89 @@
+-- ALMA store schema. Run once in Supabase: SQL Editor > New query > paste > Run.
+
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null,
+  phone text,
+  size text,
+  marketing boolean default false,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.orders (
+  id bigint generated always as identity primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  customer_name text not null,
+  phone text not null,
+  email text,
+  city text not null,
+  address text not null,
+  notes text,
+  items jsonb not null,
+  subtotal int not null,
+  shipping int not null,
+  total int not null,
+  status text not null default 'new',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.waitlist (
+  id bigint generated always as identity primary key,
+  full_name text not null,
+  phone text not null,
+  created_at timestamptz default now()
+);
+
+alter table public.profiles enable row level security;
+alter table public.orders enable row level security;
+alter table public.waitlist enable row level security;
+
+-- profiles: each user sees and edits only their own row
+create policy "own profile read" on public.profiles for select using (auth.uid() = id);
+create policy "own profile write" on public.profiles for insert with check (auth.uid() = id);
+create policy "own profile update" on public.profiles for update using (auth.uid() = id);
+
+-- orders: placed only through place_order() below; logged-in users see their own orders
+create policy "own orders read" on public.orders for select using (auth.uid() = user_id);
+
+-- waitlist: anyone can join, nobody can read from the site
+create policy "join waitlist" on public.waitlist for insert with check (true);
+
+-- create the profile automatically when someone signs up
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, full_name, phone, size, marketing)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'full_name', ''),
+    new.raw_user_meta_data->>'phone',
+    new.raw_user_meta_data->>'size',
+    coalesce((new.raw_user_meta_data->>'marketing')::boolean, false)
+  );
+  return new;
+end; $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- place an order (works for guests too) and return its number.
+-- prices are re-checked here so nobody can change them in the browser.
+create or replace function public.place_order(o jsonb) returns bigint
+language plpgsql security definer set search_path = public as $$
+declare
+  price_list jsonb := '{"tee":99,"hoodie":219,"cap":79,"couple-set":179}';
+  it jsonb; sub int := 0; ship int; new_id bigint;
+begin
+  for it in select * from jsonb_array_elements(o->'items') loop
+    if price_list->>(it->>'id') is null then raise exception 'unknown product'; end if;
+    sub := sub + (price_list->>(it->>'id'))::int * greatest(1, least(20, (it->>'qty')::int));
+  end loop;
+  if sub = 0 then raise exception 'empty order'; end if;
+  ship := case when sub >= 300 then 0 else 29 end;
+  insert into orders (user_id, customer_name, phone, email, city, address, notes, items, subtotal, shipping, total)
+  values (auth.uid(), o->>'name', o->>'phone', o->>'email', o->>'city', o->>'address', o->>'notes', o->'items', sub, ship, sub + ship)
+  returning id into new_id;
+  return new_id;
+end; $$;
+grant execute on function public.place_order(jsonb) to anon, authenticated;
