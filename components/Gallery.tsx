@@ -1,28 +1,22 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useColorScope } from "./ColorScope";
+import { type Product, photosFor, firstColor } from "@/lib/products";
 
-export default function Gallery({ images, alt, badge, contain, byColor, photoColor }: {
-  images: string[]; alt: string; badge?: string; contain?: boolean;
-  /** photos per colour name */
-  byColor?: Record<string, string[]>;
-  /** the colour the default photos show */
-  photoColor?: string;
-}) {
+/** Product photos that always show the colour picked in the options. */
+export default function Gallery({ p }: { p: Product }) {
   const scope = useColorScope();
-  const color = scope?.color;
-  const own = color && byColor?.[color];
-  const shown = own || images;
-  const missing = !!color && !own && color !== photoColor;
+  const color = scope?.color ?? firstColor(p);
+  const shown = photosFor(p, color) ?? photosFor(p, firstColor(p)) ?? p.gallery;
+  const alt = `${p.name} של ALMA · ${color}`;
   const [i, setI] = useState(0);
   useEffect(() => setI(0), [color]);
   const k0 = Math.min(i, shown.length - 1);
   return (
-    <div className={contain ? "gal contain" : "gal"}>
+    <div className={p.fit === "contain" ? "gal contain" : "gal"}>
       <div className="gal-main">
         <img src={shown[k0]} alt={`${alt} · תמונה ${k0 + 1}`} />
-        {badge && <span className="badge">{badge}</span>}
-        {missing && <span className="gal-note">התמונות של {color} יעלו בקרוב · בתמונה: {photoColor}</span>}
+        {p.badge && <span className="badge">{p.badge}</span>}
         {shown.length > 1 && (
           <>
             <button className="gal-nav" style={{ right: 12 }} onClick={() => setI((k0 - 1 + shown.length) % shown.length)} aria-label="התמונה הקודמת">→</button>

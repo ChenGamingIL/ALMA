@@ -1,25 +1,32 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import type { Product } from "@/lib/products";
+import { type Product, hasPhotos, imageFor, firstColor } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import { useColorScope } from "./ColorScope";
 
-export function Options({ p, big }: { p: Product; big?: boolean }) {
+export function Options({ p, big, color: cardColor, setColor: setCardColor }: {
+  p: Product; big?: boolean; color?: string; setColor?: (c: string) => void;
+}) {
   const { add } = useCart();
   const scope = useColorScope();
-  const [own, setOwn] = useState(p.colors[0].name);
-  const color = big && scope ? scope.color : own;
-  const setColor = big && scope ? scope.setColor : setOwn;
+  const [own, setOwn] = useState(firstColor(p));
+  const color = big && scope ? scope.color : cardColor ?? own;
+  const setColor = big && scope ? scope.setColor : setCardColor ?? setOwn;
   const [size, setSize] = useState(p.sizes[Math.min(1, p.sizes.length - 1)]);
   return (
     <>
       <div className="opts" aria-label="צבע">
-        {p.colors.map((c) => (
-          <button key={c.name} className="sw" aria-pressed={color === c.name} aria-label={c.name} title={c.name}
-            style={{ background: c.hex }} onClick={() => setColor(c.name)} />
-        ))}
-        <span className="small" style={{ alignSelf: "center", marginInlineStart: 6 }}>{color}</span>
+        {p.colors.map((c) => {
+          const ready = hasPhotos(p, c.name);
+          return (
+            <button key={c.name} className={ready ? "sw" : "sw soon"} aria-pressed={color === c.name} disabled={!ready}
+              aria-label={ready ? c.name : `${c.name} · בקרוב`} title={ready ? c.name : `${c.name} · בקרוב`}
+              style={{ background: c.hex }} onClick={() => setColor(c.name)} />
+          );
+        })}
+        <span className="small" style={{ alignSelf: "center", marginInlineStart: 6 }}>{color}
+          {p.colors.some((c) => !hasPhotos(p, c.name)) && <> · עוד צבעים בקרוב</>}</span>
       </div>
       <div className="opts" aria-label="מידה">
         {p.sizes.map((s) => (
@@ -34,11 +41,13 @@ export function Options({ p, big }: { p: Product; big?: boolean }) {
 }
 
 export default function ProductCard({ p }: { p: Product }) {
+  const [color, setColor] = useState(firstColor(p));
+  const img = imageFor(p, color);
   return (
     <article className="card">
       <Link href={`/product/${p.id}`} className={p.fit === "contain" ? "ph contain" : "ph"} aria-label={p.name}>
-        <img src={p.image} alt={`${p.name} של ALMA`} loading="lazy" />
-        {p.hover && <img className="alt" src={p.hover} alt="" loading="lazy" />}
+        <img src={img} alt={`${p.name} של ALMA · ${color}`} loading="lazy" />
+        {p.hover && color === p.photoColor && <img className="alt" src={p.hover} alt="" loading="lazy" />}
         {p.badge && <span className="badge">{p.badge}</span>}
       </Link>
       <div className="info">
@@ -47,7 +56,7 @@ export default function ProductCard({ p }: { p: Product }) {
           <span className="price">{p.compareAt && <s className="was">₪{p.compareAt}</s>}₪{p.price}</span>
         </div>
         <div className="small">{p.short}</div>
-        <Options p={p} />
+        <Options p={p} color={color} setColor={setColor} />
       </div>
     </article>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products, getProduct } from "@/lib/products";
+import { products, getProduct, firstColor } from "@/lib/products";
 import { Options } from "@/components/ProductCard";
 import ProductCard from "@/components/ProductCard";
 import Gallery from "@/components/Gallery";
@@ -22,8 +22,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   return (
     <div className="pdl"><div className="page">
       <div className="crumbs"><Link href="/">בית</Link> / <Link href="/#shop">קולקציה</Link> / {p.name}</div>
-      <ColorScope initial={p.colors[0].name}><div className="pd">
-        <Gallery images={p.gallery} alt={`${p.name} של ALMA`} badge={p.badge} contain={p.fit === "contain"} byColor={p.colorGallery} photoColor={p.colors[0].name} />
+      <ColorScope initial={firstColor(p)}><div className="pd">
+        <Gallery p={p} />
         <div style={{ display: "grid", gap: 16 }}>
           <span className="eyebrow">{p.badge === "DROP 02" ? "DROP 02 · PRE-ORDER" : "ALMA ESSENTIALS"}{p.compareAt && p.compareAt > p.price ? ` · מחיר השקה` : ""}</span>
           <h1>{p.name}</h1>

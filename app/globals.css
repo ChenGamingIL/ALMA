@@ -294,3 +294,12 @@ html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
 .d3-hero{width:100%;border-radius:18px;display:block}
 .gal.contain .gal-main{aspect-ratio:640/404;align-self:start}.gal.contain .gal-main img{height:100%}
 .gal-note{position:absolute;inset-inline:12px;bottom:12px;background:rgba(17,17,17,.82);color:#F7F3EC;font-size:14px;padding:8px 12px;border-radius:10px;text-align:center}
+
+/* colours without photos yet */
+.opts .sw.soon{opacity:.35;cursor:not-allowed;position:relative;background-clip:padding-box}
+.opts .sw.soon::after{content:"";position:absolute;inset:45% -2px auto;height:2px;background:#888;transform:rotate(-45deg)}
+/* phone: show the whole garment instead of a tight crop */
+@media(max-width:800px){
+  .ph:not(.contain),.gal:not(.contain) .gal-main{aspect-ratio:25/26}
+  .ph:not(.contain) img,.gal:not(.contain) .gal-main img{object-fit:contain}
+}

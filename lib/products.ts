@@ -16,6 +16,8 @@ export type Product = {
   gallery: string[];
   /** photos per colour name; the page switches to them when that colour is picked */
   colorGallery?: Record<string, string[]>;
+  /** the colour that `image` and `gallery` show */
+  photoColor: string;
   badge?: string;
   colors: Color[];
   sizes: string[];
@@ -42,6 +44,7 @@ export const products: Product[] = [
     gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/d-label.jpg"],
     badge: "חדש",
     colors: [BLACK, CREAM],
+    photoColor: BLACK.name,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 240 גרם", "גזרה אוברסייז", "רקמה, לא הדפס", "תווית צוואר רקומה"],
   },
@@ -59,6 +62,7 @@ export const products: Product[] = [
     gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg"],
     badge: "הכי נמכר",
     colors: [CREAM, BLACK],
+    photoColor: CREAM.name,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 400 גרם", "פנים מוברש", "כיס קנגורו", "רקמה בחזה ובשרוול"],
   },
@@ -75,6 +79,7 @@ export const products: Product[] = [
     gallery: ["/img/cap-studio.jpg", "/img/cap.jpg"],
     badge: "חדש",
     colors: [BLACK, CREAM],
+    photoColor: BLACK.name,
     sizes: ["מידה אחת"],
     specs: ["100% כותנה", "אבזם מתכוונן", "רקמה מלפנים"],
   },
@@ -97,6 +102,7 @@ export const products: Product[] = [
     },
     badge: "DROP 02",
     colors: [{ name: "אפור דהוי", hex: "#4a4a4a" }, { name: "לבן", hex: "#ECECEA" }, { name: "שחור", hex: "#111111" }],
+    photoColor: "אפור דהוי",
     sizes: ["S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 240 גרם", "גזרה בוקסית עם כתף נמוכה", "הדפס קווים על כל הבד", "סמל קטן בחזה וגדול על הגב", "פרי־אורדר · משלוח בעוד 4–6 שבועות"],
     fit: "contain",
@@ -115,6 +121,7 @@ export const products: Product[] = [
     gallery: ["/img/raw-tee.jpg", "/img/raw-tee-back.jpg", "/img/d-embroidery.jpg", "/img/d-fabric.jpg"],
     badge: "DROP 02",
     colors: [{ name: "שחור דהוי", hex: "#3a3b3e" }, { name: "קרם", hex: "#E6DCCA" }],
+    photoColor: "שחור דהוי",
     sizes: ["S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 220–240 גרם", "צביעה אחרי תפירה (Washed)", "קצוות גולמיים בשרוול, בצוואר ובתחתית", "רקמה בחזה + כתובת על הגב", "פרי־אורדר · משלוח בעוד 4–6 שבועות"],
   },
@@ -131,6 +138,7 @@ export const products: Product[] = [
     gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-tag.jpg", "/img/d-label.jpg"],
     badge: "מתנה",
     colors: [{ name: "שחור + קרם", hex: "linear-gradient(90deg,#111 50%,#EFE6D6 50%)" }],
+    photoColor: "שחור + קרם",
     sizes: ["S+S", "M+M", "L+L", "S+M", "M+L", "L+XL"],
     specs: ["2 טישרטים 240 גרם", "אריזת מתנה", "כרטיס Two lines. One heart."],
   },
@@ -141,5 +149,17 @@ for (const p of products) {
   p.price = LAUNCH_ACTIVE ? p.launch : p.regular;
   p.compareAt = LAUNCH_ACTIVE ? p.regular : p.id === "couple-set" ? 198 : undefined;
 }
+
+/** Photos of a product in one colour, or null when that colour has no photos yet. */
+export function photosFor(p: Product, color: string): string[] | null {
+  return p.colorGallery?.[color] ?? (color === p.photoColor ? p.gallery : null);
+}
+/** Card image for a colour (falls back to the main image). */
+export function imageFor(p: Product, color: string): string {
+  return color === p.photoColor ? p.image : p.colorGallery?.[color]?.[0] ?? p.image;
+}
+export const hasPhotos = (p: Product, color: string) => !!photosFor(p, color);
+/** The colour a product opens with: the first one that has photos. */
+export const firstColor = (p: Product) => (p.colors.find((c) => hasPhotos(p, c.name)) ?? p.colors[0]).name;
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
