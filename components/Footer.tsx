@@ -31,7 +31,7 @@ export default function Footer() {
           <div>
             <h4>מידע</h4>
             <span className="small" style={{ display: "block" }}>משלוח 3–5 ימי עסקים</span>
-            <span className="small" style={{ display: "block" }}>משלוח חינם מעל ₪300</span>
+            <span className="small" style={{ display: "block" }}>משלוח חינם מעל ₪299</span>
             <span className="small" style={{ display: "block" }}>החלפה תוך 14 יום</span>
           </div>
           <Waitlist />

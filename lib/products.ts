@@ -7,6 +7,8 @@ export type Product = {
   price: number;
   compareAt?: number;
   image: string;
+  hover?: string;
+  gallery: string[];
   badge?: string;
   colors: Color[];
   sizes: string[];
@@ -25,9 +27,11 @@ export const products: Product[] = [
       "הטישרט שתלבשו הכי הרבה. כותנה כבדה ורכה, גזרה אוברסייז עם כתפיים נמוכות, ורקמת //♥ קטנה בצד שמאל של החזה.",
     price: 99,
     image: "/img/tee.jpg",
+    hover: "/img/tee-model.jpg",
+    gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/tee-back.jpg", "/img/d-label.jpg"],
     badge: "חדש",
     colors: [BLACK, CREAM],
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 240 גרם", "גזרה אוברסייז", "רקמה, לא הדפס", "תווית צוואר רקומה"],
   },
   {
@@ -38,9 +42,11 @@ export const products: Product[] = [
       "הודי כבד עם פנים מוברש ורך. רקמת //♥ בחזה ו-ALMA קטן על השרוול. נשאר בצורה גם אחרי הרבה כביסות.",
     price: 219,
     image: "/img/hoodie.jpg",
-    badge: "חדש",
+    hover: "/img/hoodie-model.jpg",
+    gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg", "/img/hoodie-back.jpg"],
+    badge: "הכי נמכר",
     colors: [CREAM, BLACK],
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 400 גרם", "פנים מוברש", "כיס קנגורו", "רקמה בחזה ובשרוול"],
   },
   {
@@ -50,6 +56,9 @@ export const products: Product[] = [
     description: "כובע Dad cap רך עם רקמת //♥ מלפנים ואבזם מתכוונן מאחור.",
     price: 79,
     image: "/img/cap.jpg",
+    hover: "/img/cap-studio.jpg",
+    gallery: ["/img/cap-studio.jpg", "/img/cap.jpg"],
+    badge: "חדש",
     colors: [BLACK, CREAM],
     sizes: ["מידה אחת"],
     specs: ["100% כותנה", "אבזם מתכוונן", "רקמה מלפנים"],
@@ -62,7 +71,8 @@ export const products: Product[] = [
       "שני טישרטים, אחד שחור ואחד קרם. אחד בשבילך ואחד בשביל הקו השני שלך. מגיע באריזת מתנה עם כרטיס אישי.",
     price: 179,
     compareAt: 198,
-    image: "/img/tee.jpg",
+    image: "/img/collection.jpg",
+    gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-tag.jpg", "/img/d-label.jpg"],
     badge: "מתנה",
     colors: [{ name: "שחור + קרם", hex: "linear-gradient(90deg,#111 50%,#EFE6D6 50%)" }],
     sizes: ["S+S", "M+M", "L+L", "S+M", "M+L", "L+XL"],

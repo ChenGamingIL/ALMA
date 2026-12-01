@@ -80,7 +80,7 @@ begin
     sub := sub + (price_list->>(it->>'id'))::int * greatest(1, least(20, (it->>'qty')::int));
   end loop;
   if sub = 0 then raise exception 'empty order'; end if;
-  ship := case when sub >= 300 then 0 else 29 end;
+  ship := case when sub >= 299 then 0 else 29 end;
   insert into orders (user_id, customer_name, phone, email, city, address, notes, items, subtotal, shipping, total)
   values (auth.uid(), o->>'name', o->>'phone', o->>'email', o->>'city', o->>'address', o->>'notes', o->'items', sub, ship, sub + ship)
   returning id into new_id;
