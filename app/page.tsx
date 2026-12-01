@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products } from "@/lib/products";
+import { products, getProduct, LAUNCH_ACTIVE } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
 import DetailsScroller from "@/components/DetailsScroller";
@@ -7,6 +7,7 @@ import { Mark } from "@/components/Mark";
 
 export default function Home() {
   const singles = products.filter((p) => p.id !== "couple-set");
+  const set = getProduct("couple-set")!;
   return (
     <>
       <section className="hero2" id="top">
@@ -14,6 +15,7 @@ export default function Home() {
           <div className="big"><Mark />ALMA</div>
           <div className="tag">TWO LINES. ONE HEART.</div>
           <p>בגדי בייסיק כבדים, 100% כותנה, עם רקמה קטנה שאומרת משהו גדול.</p>
+          {LAUNCH_ACTIVE && <span className="launch">מחירי השקה · עד 20% הנחה על כל הקולקציה</span>}
           <span className="eyebrow">DROP 01 · ההשקה בעוד</span>
           <Countdown />
           <Link className="btn line" href="#shop">לקולקציה ←</Link>
@@ -25,7 +27,7 @@ export default function Home() {
         <div className="wrap">
           <div className="head">
             <div><span className="eyebrow">THE ONE COLLECTION</span><h2>הקולקציה</h2></div>
-            <p className="small">כל הפריטים 100% כותנה עם רקמת //♥</p>
+            <p className="small">{LAUNCH_ACTIVE ? "מחירי השקה לזמן מוגבל · כל הפריטים 100% כותנה" : "כל הפריטים 100% כותנה עם רקמת //♥"}</p>
           </div>
           <div className="grid">{singles.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         </div>
@@ -50,8 +52,8 @@ export default function Home() {
           <h2>הסט הזוגי</h2>
           <p>שני טישרטים, שחור וקרם. אחד בשבילך ואחד בשביל הקו השני שלך. מגיע באריזת מתנה עם כרטיס אישי.</p>
           <div className="row" style={{ justifyContent: "flex-start", gap: 14 }}>
-            <span className="price" style={{ fontSize: 30 }}>₪179</span>
-            <span className="small" style={{ textDecoration: "line-through" }}>₪198</span>
+            <span className="price" style={{ fontSize: 30 }}>₪{set.price}</span>
+            {set.compareAt && <span className="small" style={{ textDecoration: "line-through" }}>₪{set.compareAt}</span>}
           </div>
           <div><Link className="btn" href="/product/couple-set">לבחירת מידות</Link></div>
         </div>

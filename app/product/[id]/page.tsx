@@ -24,7 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <div className="pd">
         <Gallery images={p.gallery} alt={`${p.name} של ALMA`} badge={p.badge} />
         <div style={{ display: "grid", gap: 16 }}>
-          <span className="eyebrow">ALMA ESSENTIALS</span>
+          <span className="eyebrow">ALMA ESSENTIALS{p.compareAt && p.compareAt > p.price ? ` · מחיר השקה` : ""}</span>
           <h1>{p.name}</h1>
           <div className="row" style={{ justifyContent: "flex-start", gap: 14 }}>
             <span className="price" style={{ fontSize: 28 }}>₪{p.price}</span>

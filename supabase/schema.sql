@@ -72,7 +72,9 @@ create trigger on_auth_user_created after insert on auth.users
 create or replace function public.place_order(o jsonb) returns bigint
 language plpgsql security definer set search_path = public as $$
 declare
-  price_list jsonb := '{"tee":99,"hoodie":219,"cap":79,"couple-set":179}';
+  -- launch prices until 2027-01-07 (Israel time), then regular prices. Keep in sync with lib/products.ts
+  price_list jsonb := case when now() < '2027-01-08 00:00:00+02' then '{"tee":79,"hoodie":179,"cap":59,"couple-set":139}'::jsonb
+                           else '{"tee":99,"hoodie":219,"cap":79,"couple-set":179}'::jsonb end;
   it jsonb; sub int := 0; ship int; new_id bigint;
 begin
   for it in select * from jsonb_array_elements(o->'items') loop

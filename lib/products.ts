@@ -1,3 +1,5 @@
+import { LAUNCH_SALE_UNTIL } from "./config";
+
 export type Color = { name: string; hex: string };
 export type Product = {
   id: string;
@@ -6,6 +8,9 @@ export type Product = {
   description: string;
   price: number;
   compareAt?: number;
+  /** regular price and launch price; price/compareAt are derived from these */
+  regular: number;
+  launch: number;
   image: string;
   hover?: string;
   gallery: string[];
@@ -25,7 +30,9 @@ export const products: Product[] = [
     short: "100% כותנה 240 גרם · רקמה בחזה",
     description:
       "הטישרט שתלבשו הכי הרבה. כותנה כבדה ורכה, גזרה אוברסייז עם כתפיים נמוכות, ורקמת //♥ קטנה בצד שמאל של החזה.",
-    price: 99,
+    price: 0,
+    regular: 99,
+    launch: 79,
     image: "/img/tee.jpg",
     hover: "/img/tee-model.jpg",
     gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/tee-back.jpg", "/img/d-label.jpg"],
@@ -40,7 +47,9 @@ export const products: Product[] = [
     short: "100% כותנה 400 גרם · פנים מוברש",
     description:
       "הודי כבד עם פנים מוברש ורך. רקמת //♥ בחזה ו-ALMA קטן על השרוול. נשאר בצורה גם אחרי הרבה כביסות.",
-    price: 219,
+    price: 0,
+    regular: 219,
+    launch: 179,
     image: "/img/hoodie.jpg",
     hover: "/img/hoodie-model.jpg",
     gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg", "/img/hoodie-back.jpg"],
@@ -54,7 +63,9 @@ export const products: Product[] = [
     name: "כובע מצחייה",
     short: "100% כותנה · רקמה מלפנים",
     description: "כובע Dad cap רך עם רקמת //♥ מלפנים ואבזם מתכוונן מאחור.",
-    price: 79,
+    price: 0,
+    regular: 79,
+    launch: 59,
     image: "/img/cap.jpg",
     hover: "/img/cap-studio.jpg",
     gallery: ["/img/cap-studio.jpg", "/img/cap.jpg"],
@@ -69,8 +80,9 @@ export const products: Product[] = [
     short: "2 טישרטים, שחור וקרם · אריזת מתנה",
     description:
       "שני טישרטים, אחד שחור ואחד קרם. אחד בשבילך ואחד בשביל הקו השני שלך. מגיע באריזת מתנה עם כרטיס אישי.",
-    price: 179,
-    compareAt: 198,
+    price: 0,
+    regular: 179,
+    launch: 139,
     image: "/img/collection.jpg",
     gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-tag.jpg", "/img/d-label.jpg"],
     badge: "מתנה",
@@ -79,5 +91,11 @@ export const products: Product[] = [
     specs: ["2 טישרטים 240 גרם", "אריזת מתנה", "כרטיס Two lines. One heart."],
   },
 ];
+
+export const LAUNCH_ACTIVE = Date.now() < new Date(`${LAUNCH_SALE_UNTIL}T23:59:59+02:00`).getTime();
+for (const p of products) {
+  p.price = LAUNCH_ACTIVE ? p.launch : p.regular;
+  p.compareAt = LAUNCH_ACTIVE ? p.regular : p.id === "couple-set" ? 198 : undefined;
+}
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);

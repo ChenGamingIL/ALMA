@@ -40,7 +40,7 @@ export default function ProductCard({ p }: { p: Product }) {
       <div className="info">
         <div className="row">
           <h3><Link href={`/product/${p.id}`} style={{ color: "inherit", textDecoration: "none" }}>{p.name}</Link></h3>
-          <span className="price">₪{p.price}</span>
+          <span className="price">{p.compareAt && <s className="was">₪{p.compareAt}</s>}₪{p.price}</span>
         </div>
         <div className="small">{p.short}</div>
         <Options p={p} />
