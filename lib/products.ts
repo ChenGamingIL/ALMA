@@ -18,8 +18,6 @@ export type Product = {
   colors: Color[];
   sizes: string[];
   specs: string[];
-  /** show the interactive 3D model on the product page */
-  model3d?: boolean;
 };
 
 const BLACK = { name: "שחור", hex: "#111111" };
@@ -54,7 +52,7 @@ export const products: Product[] = [
     launch: 179,
     image: "/img/hoodie.jpg",
     hover: "/img/hoodie-model.jpg",
-    gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg", "/img/hoodie-back.jpg"],
+    gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg"],
     badge: "הכי נמכר",
     colors: [CREAM, BLACK],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
@@ -81,18 +79,17 @@ export const products: Product[] = [
     name: "RAW TEE",
     short: "צווארון V · קצוות קרועים · כתובת על הגב",
     description:
-      "החולצה של הדרופ השני: צווארון וי, קצוות גולמיים בשרוולים, בצווארון ובתחתית, וצביעה אחרי תפירה למראה דהוי. סמל קטן בחזה, והמשפט שלנו בגדול על הגב. סובבו את המודל וראו אותה מכל זווית.",
+      "החולצה של הדרופ השני: צווארון וי, קצוות גולמיים בשרוולים, בצווארון ובתחתית, וצביעה אחרי תפירה למראה דהוי. סמל קטן בחזה, והמשפט שלנו בגדול על הגב.",
     price: 0,
     regular: 129,
     launch: 109,
-    image: "/img/raw-tee.png",
-    hover: "/img/raw-tee-back.png",
-    gallery: ["/img/raw-tee.png", "/img/raw-tee-back.png"],
-    badge: "DROP 02 · 3D",
+    image: "/img/raw-tee.jpg",
+    hover: "/img/raw-tee-back.jpg",
+    gallery: ["/img/raw-tee.jpg", "/img/raw-tee-back.jpg", "/img/d-embroidery.jpg", "/img/d-fabric.jpg"],
+    badge: "DROP 02",
     colors: [{ name: "שחור דהוי", hex: "#3a3b3e" }, { name: "קרם", hex: "#E6DCCA" }],
     sizes: ["S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 220–240 גרם", "צביעה אחרי תפירה (Washed)", "קצוות גולמיים בשרוול, בצוואר ובתחתית", "רקמה בחזה + כתובת על הגב", "פרי־אורדר · משלוח בעוד 4–6 שבועות"],
-    model3d: true,
   },
   {
     id: "couple-set",

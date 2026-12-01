@@ -6,10 +6,9 @@ import DetailsScroller from "@/components/DetailsScroller";
 import { Mark } from "@/components/Mark";
 import Marquee from "@/components/Marquee";
 import SecondLine from "@/components/SecondLine";
-import Tee3D from "@/components/Tee3D";
 
 export default function Home() {
-  const singles = products.filter((p) => p.id !== "couple-set" && !p.model3d);
+  const singles = products.filter((p) => p.id !== "couple-set" && p.id !== "raw-tee");
   const set = getProduct("couple-set")!;
   return (
     <>
@@ -43,15 +42,15 @@ export default function Home() {
           <div className="d3-copy" data-reveal>
             <span className="eyebrow">DROP 02 · PRE-ORDER</span>
             <h2>RAW TEE</h2>
-            <p>צווארון <bdi dir="ltr">V</bdi>, קצוות קרועים, ועל הגב <bdi dir="ltr">TWO LINES. ONE HEART.</bdi> עוד לא תפרנו אותה, אבל אפשר כבר לסובב אותה מכל הכיוונים.</p>
+            <p>צווארון <bdi dir="ltr">V</bdi>, קצוות קרועים וצבע שחור דהוי. על הגב: <bdi dir="ltr">TWO LINES. ONE HEART.</bdi></p>
             <ul>
-              <li>גררו כדי לסובב · צבטו לזום</li>
-              <li>החליפו בין שחור דהוי לקרם</li>
+              <li>100% כותנה, צביעה אחרי תפירה</li>
+              <li>קצוות גולמיים בשרוול, בצוואר ובתחתית</li>
               <li>פרי־אורדר במחיר השקה</li>
             </ul>
             <Link href="/product/raw-tee" className="btn pri">לפרי־אורדר ←</Link>
           </div>
-          <div className="d3-stage"><Tee3D height={560} compact /></div>
+          <div className="d3-stage d3-pics"><img src="/img/raw-tee.jpg" alt="RAW TEE מקדימה" /><img src="/img/raw-tee-back.jpg" alt="RAW TEE מאחורה עם TWO LINES. ONE HEART." /></div>
         </div>
       </section>
 
