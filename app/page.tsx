@@ -4,6 +4,8 @@ import ProductCard from "@/components/ProductCard";
 import Countdown from "@/components/Countdown";
 import DetailsScroller from "@/components/DetailsScroller";
 import { Mark } from "@/components/Mark";
+import Marquee from "@/components/Marquee";
+import SecondLine from "@/components/SecondLine";
 
 export default function Home() {
   const singles = products.filter((p) => p.id !== "couple-set");
@@ -23,13 +25,15 @@ export default function Home() {
         <div className="pic"><img src="/img/model.jpg" alt="דוגמן בטישרט שחור של ALMA עם רקמת //♥" /></div>
       </section>
 
+      <Marquee />
+
       <section className="band shop" id="shop">
         <div className="wrap">
           <div className="head">
             <div><span className="eyebrow">THE ONE COLLECTION</span><h2>הקולקציה</h2></div>
             <p className="small">{LAUNCH_ACTIVE ? "מחירי השקה לזמן מוגבל · כל הפריטים 100% כותנה" : "כל הפריטים 100% כותנה עם רקמת //♥"}</p>
           </div>
-          <div className="grid">{singles.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          <div className="grid" data-reveal>{singles.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         </div>
       </section>
 
@@ -42,8 +46,11 @@ export default function Home() {
       </div>
 
       <section className="band" style={{ paddingTop: 0 }}>
-        <div className="wrap"><DetailsScroller /></div>
+        <div className="wrap" data-reveal><DetailsScroller /></div>
       </section>
+
+      <SecondLine />
+      <Marquee dark />
 
       <section className="split set" id="set">
         <div className="pic" style={{ position: "relative", overflow: "hidden" }}><img src="/img/collection.jpg" alt="טישרט, הודי וכובע של ALMA" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /></div>
@@ -60,7 +67,7 @@ export default function Home() {
       </section>
 
       <section className="split founder" id="about">
-        <div className="txt">
+        <div className="txt" data-reveal>
           <span className="eyebrow">מאחורי המותג</span>
           <h2>היי, אני חן חסון</h2>
           <p>תמיד חיפשתי את הבגד הזה שלובשים כל יום. נקי, איכותי, ושאומר משהו בלי לצעוק. כשלא מצאתי אותו, החלטתי לבנות אותו בעצמי.</p>

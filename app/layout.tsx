@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import { MarkDefs } from "@/components/Mark";
+import Intro from "@/components/Intro";
+import Effects from "@/components/Effects";
 
 export const metadata: Metadata = {
   title: "ALMA · Two lines. One heart.",
@@ -24,11 +26,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <MarkDefs />
+        <Intro />
         <CartProvider>
           <Header />
           <main>{children}</main>
           <Footer />
           <CartDrawer />
+          <Effects />
         </CartProvider>
       </body>
     </html>
