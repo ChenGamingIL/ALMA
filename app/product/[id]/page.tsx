@@ -5,6 +5,7 @@ import { products, getProduct } from "@/lib/products";
 import { Options } from "@/components/ProductCard";
 import ProductCard from "@/components/ProductCard";
 import Gallery from "@/components/Gallery";
+import Tee3D from "@/components/Tee3D";
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -22,9 +23,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <div className="pdl"><div className="page">
       <div className="crumbs"><Link href="/">בית</Link> / <Link href="/#shop">קולקציה</Link> / {p.name}</div>
       <div className="pd">
-        <Gallery images={p.gallery} alt={`${p.name} של ALMA`} badge={p.badge} />
+        {p.model3d ? <Tee3D height={620} /> : <Gallery images={p.gallery} alt={`${p.name} של ALMA`} badge={p.badge} />}
         <div style={{ display: "grid", gap: 16 }}>
-          <span className="eyebrow">ALMA ESSENTIALS{p.compareAt && p.compareAt > p.price ? ` · מחיר השקה` : ""}</span>
+          <span className="eyebrow">{p.model3d ? "DROP 02 · PRE-ORDER" : "ALMA ESSENTIALS"}{p.compareAt && p.compareAt > p.price ? ` · מחיר השקה` : ""}</span>
           <h1>{p.name}</h1>
           <div className="row" style={{ justifyContent: "flex-start", gap: 14 }}>
             <span className="price" style={{ fontSize: 28 }}>₪{p.price}</span>

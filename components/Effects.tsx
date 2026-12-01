@@ -5,11 +5,20 @@ import { useEffect } from "react";
 export default function Effects() {
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if (reduce || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
-    els.forEach((e) => io.observe(e));
-
+    const showAll = () => document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((e) => e.classList.add("in"));
+    let io: IntersectionObserver | null = null;
+    let mo: MutationObserver | null = null;
+    if (reduce || !("IntersectionObserver" in window)) showAll();
+    else {
+      // threshold 0: tall sections (product grid on phones) never reach a % threshold
+      io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io!.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+      const watch = () => document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in)").forEach((e) => io!.observe(e));
+      watch();
+      // pages opened by in-site navigation add new sections later
+      mo = new MutationObserver(watch);
+      mo.observe(document.body, { childList: true, subtree: true });
+      document.documentElement.classList.add("rv");
+    }
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cards = fine ? document.querySelectorAll<HTMLElement>(".shop .card") : [];
     const onMove = (e: PointerEvent) => {
@@ -31,7 +40,7 @@ export default function Effects() {
     };
     if (fine && hero) hero.addEventListener("pointermove", onHero);
     return () => {
-      io.disconnect();
+      io?.disconnect(); mo?.disconnect();
       cards.forEach((c) => { c.removeEventListener("pointermove", onMove); c.removeEventListener("pointerleave", onLeave); });
       if (hero) hero.removeEventListener("pointermove", onHero);
     };

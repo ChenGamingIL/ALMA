@@ -18,6 +18,8 @@ export type Product = {
   colors: Color[];
   sizes: string[];
   specs: string[];
+  /** show the interactive 3D model on the product page */
+  model3d?: boolean;
 };
 
 const BLACK = { name: "שחור", hex: "#111111" };
@@ -73,6 +75,24 @@ export const products: Product[] = [
     colors: [BLACK, CREAM],
     sizes: ["מידה אחת"],
     specs: ["100% כותנה", "אבזם מתכוונן", "רקמה מלפנים"],
+  },
+  {
+    id: "raw-tee",
+    name: "RAW TEE",
+    short: "צווארון V · קצוות קרועים · כתובת על הגב",
+    description:
+      "החולצה של הדרופ השני: צווארון וי, קצוות גולמיים בשרוולים, בצווארון ובתחתית, וצביעה אחרי תפירה למראה דהוי. סמל קטן בחזה, והמשפט שלנו בגדול על הגב. סובבו את המודל וראו אותה מכל זווית.",
+    price: 0,
+    regular: 129,
+    launch: 109,
+    image: "/img/raw-tee.png",
+    hover: "/img/raw-tee-back.png",
+    gallery: ["/img/raw-tee.png", "/img/raw-tee-back.png"],
+    badge: "DROP 02 · 3D",
+    colors: [{ name: "שחור דהוי", hex: "#3a3b3e" }, { name: "קרם", hex: "#E6DCCA" }],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    specs: ["100% כותנה, 220–240 גרם", "צביעה אחרי תפירה (Washed)", "קצוות גולמיים בשרוול, בצוואר ובתחתית", "רקמה בחזה + כתובת על הגב", "פרי־אורדר · משלוח בעוד 4–6 שבועות"],
+    model3d: true,
   },
   {
     id: "couple-set",

@@ -250,7 +250,8 @@ header .wm{font-size:30px;color:#111}
 .mq span:nth-child(even){font-family:'Archivo Black',sans-serif}
 @keyframes mq{to{transform:translateX(-100%)}}
 
-[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
+[data-reveal]{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 [data-reveal].in{opacity:1;transform:none}
 .shop .card{transition:transform .25s ease-out,box-shadow .25s;will-change:transform;position:relative}
 .shop .card:hover{box-shadow:0 30px 60px -25px rgba(0,0,0,.35)}
@@ -276,3 +277,27 @@ header .wm{font-size:30px;color:#111}
 @keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media(max-width:800px){.second-grid{grid-template-columns:minmax(0,1fr)}.tagwrap{min-height:440px}}
 @media(prefers-reduced-motion:reduce){.mq,.tag3d,.hero2 .big svg{animation:none}.hero2 .hcopy>*{animation:none;opacity:1;transform:none}[data-reveal]{opacity:1;transform:none}}
+
+/* ---------- 3D RAW TEE ---------- */
+.t3d{position:relative;width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#f3eee6 0%,#e4ddd1 60%,#d6cdbf 100%);touch-action:none}
+.drop3d .t3d{background:radial-gradient(120% 90% at 50% 30%,#2a2a2c 0%,#141415 65%,#0b0b0c 100%)}
+.t3d-stage{position:absolute;inset:0}
+.t3d-stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.t3d-stage canvas:active{cursor:grabbing}
+.t3d-load{position:absolute;inset:0;display:grid;place-items:center;color:#8C857B;font-weight:700}
+.t3d-ui{position:absolute;inset:auto 14px 14px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+.t3d-chip{background:rgba(17,17,17,.78);color:#EFE6D6;font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;letter-spacing:.3px;backdrop-filter:blur(6px)}
+.t3d-ways{display:flex;gap:6px;pointer-events:auto}
+.t3d-ways button{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.12);border-radius:99px;padding:6px 12px;font:700 13px Heebo,sans-serif;color:#111;cursor:pointer;min-height:34px}
+.t3d-ways button[aria-pressed=true]{background:#111;color:#EFE6D6;border-color:#111}
+.t3d-ways i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.drop3d{background:#0b0b0c;color:#EFE6D6;padding:90px 0}
+.drop3d .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.drop3d h2{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,7vw,96px);line-height:.95;margin:8px 0 16px;color:#fff;letter-spacing:1px}
+.drop3d p{font-size:18px;color:#cfc6b6;max-width:440px}
+.drop3d ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:8px;color:#b8afa0}
+.drop3d li::before{content:"//♥ ";color:#EFE6D6;font-weight:900}
+.drop3d .eyebrow{color:#c9b892}
+.drop3d .btn.pri{background:#EFE6D6;color:#111}
+@media (max-width:860px){.drop3d{padding:60px 0}.drop3d .wrap{grid-template-columns:1fr;gap:28px}.drop3d .d3-stage{order:-1}.t3d{height:440px!important}}
+.drop3d .t3d-ways button[aria-pressed=true]{background:#EFE6D6;color:#111;outline:2px solid #EFE6D6;outline-offset:2px}

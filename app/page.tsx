@@ -6,9 +6,10 @@ import DetailsScroller from "@/components/DetailsScroller";
 import { Mark } from "@/components/Mark";
 import Marquee from "@/components/Marquee";
 import SecondLine from "@/components/SecondLine";
+import Tee3D from "@/components/Tee3D";
 
 export default function Home() {
-  const singles = products.filter((p) => p.id !== "couple-set");
+  const singles = products.filter((p) => p.id !== "couple-set" && !p.model3d);
   const set = getProduct("couple-set")!;
   return (
     <>
@@ -34,6 +35,23 @@ export default function Home() {
             <p className="small">{LAUNCH_ACTIVE ? "מחירי השקה לזמן מוגבל · כל הפריטים 100% כותנה" : "כל הפריטים 100% כותנה עם רקמת //♥"}</p>
           </div>
           <div className="grid" data-reveal>{singles.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+        </div>
+      </section>
+
+      <section className="drop3d" id="raw">
+        <div className="wrap">
+          <div className="d3-copy" data-reveal>
+            <span className="eyebrow">DROP 02 · PRE-ORDER</span>
+            <h2>RAW TEE</h2>
+            <p>צווארון <bdi dir="ltr">V</bdi>, קצוות קרועים, ועל הגב <bdi dir="ltr">TWO LINES. ONE HEART.</bdi> עוד לא תפרנו אותה, אבל אפשר כבר לסובב אותה מכל הכיוונים.</p>
+            <ul>
+              <li>גררו כדי לסובב · צבטו לזום</li>
+              <li>החליפו בין שחור דהוי לקרם</li>
+              <li>פרי־אורדר במחיר השקה</li>
+            </ul>
+            <Link href="/product/raw-tee" className="btn pri">לפרי־אורדר ←</Link>
+          </div>
+          <div className="d3-stage"><Tee3D height={560} compact /></div>
         </div>
       </section>
 
