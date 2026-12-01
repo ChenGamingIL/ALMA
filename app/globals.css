@@ -289,3 +289,7 @@ html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
 .drop3d .btn.pri{background:#EFE6D6;color:#111}
 @media (max-width:860px){.drop3d{padding:60px 0}.drop3d .wrap{grid-template-columns:1fr;gap:28px}.drop3d .d3-stage{order:-1}}
 .d3-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}.d3-pics img{width:100%;border-radius:16px;display:block;aspect-ratio:908/1040;object-fit:cover}
+.gal.contain .gal-main{background:#808080}.gal.contain .gal-main img,.gal.contain .gal-thumbs img{object-fit:contain;background:#808080}
+.card .ph.contain{background:#808080}.card .ph.contain img{object-fit:contain}
+.d3-hero{width:100%;border-radius:18px;display:block}
+.gal.contain .gal-main{aspect-ratio:640/404;align-self:start}.gal.contain .gal-main img{height:100%}

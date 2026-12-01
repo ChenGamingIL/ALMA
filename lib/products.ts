@@ -18,6 +18,8 @@ export type Product = {
   colors: Color[];
   sizes: string[];
   specs: string[];
+  /** show images whole (wide studio shots) instead of cropping to the card */
+  fit?: "contain";
 };
 
 const BLACK = { name: "שחור", hex: "#111111" };
@@ -73,6 +75,24 @@ export const products: Product[] = [
     colors: [BLACK, CREAM],
     sizes: ["מידה אחת"],
     specs: ["100% כותנה", "אבזם מתכוונן", "רקמה מלפנים"],
+  },
+  {
+    id: "slash-tee",
+    name: "SLASH TEE",
+    short: "בוקסי כבד · סמל גדול על הגב",
+    description:
+      "חולצה בוקסית כבדה עם קווים שחוצים את הבד, כמו שני הקווים של הסמל. הסמל שלנו קטן בחזה, וגדול על הגב. שלושה צבעים: לבן, אפור דהוי ושחור.",
+    price: 0,
+    regular: 129,
+    launch: 109,
+    image: "/img/slash-grey-front.jpg",
+    hover: "/img/slash-grey-back.jpg",
+    gallery: ["/img/slash-grey-front.jpg", "/img/slash-grey-back.jpg", "/img/slash-white-front.jpg", "/img/slash-white-back.jpg", "/img/slash-black-front.jpg", "/img/slash-black-back.jpg", "/img/slash-collection.jpg"],
+    badge: "DROP 02",
+    colors: [{ name: "אפור דהוי", hex: "#4a4a4a" }, { name: "לבן", hex: "#ECECEA" }, { name: "שחור", hex: "#111111" }],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    specs: ["100% כותנה, 240 גרם", "גזרה בוקסית עם כתף נמוכה", "הדפס קווים על כל הבד", "סמל קטן בחזה וגדול על הגב", "פרי־אורדר · משלוח בעוד 4–6 שבועות"],
+    fit: "contain",
   },
   {
     id: "raw-tee",

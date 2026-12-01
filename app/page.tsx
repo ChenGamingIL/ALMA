@@ -8,7 +8,7 @@ import Marquee from "@/components/Marquee";
 import SecondLine from "@/components/SecondLine";
 
 export default function Home() {
-  const singles = products.filter((p) => p.id !== "couple-set" && p.id !== "raw-tee");
+  const singles = products.filter((p) => p.id !== "couple-set" && p.badge !== "DROP 02");
   const set = getProduct("couple-set")!;
   return (
     <>
@@ -37,20 +37,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="drop3d" id="raw">
+      <section className="drop3d" id="drop02">
         <div className="wrap">
           <div className="d3-copy" data-reveal>
             <span className="eyebrow">DROP 02 · PRE-ORDER</span>
-            <h2>RAW TEE</h2>
-            <p>צווארון <bdi dir="ltr">V</bdi>, קצוות קרועים וצבע שחור דהוי. על הגב: <bdi dir="ltr">TWO LINES. ONE HEART.</bdi></p>
+            <h2>SLASH TEE</h2>
+            <p>קווים שחוצים את הבד, כמו שני הקווים של הסמל. בוקסית וכבדה, עם <bdi dir="ltr">//♥</bdi> גדול על הגב.</p>
             <ul>
-              <li>100% כותנה, צביעה אחרי תפירה</li>
-              <li>קצוות גולמיים בשרוול, בצוואר ובתחתית</li>
+              <li>שלושה צבעים: לבן, אפור דהוי, שחור</li>
+              <li>100% כותנה, גזרה בוקסית</li>
               <li>פרי־אורדר במחיר השקה</li>
             </ul>
-            <Link href="/product/raw-tee" className="btn pri">לפרי־אורדר ←</Link>
+            <Link href="/product/slash-tee" className="btn pri">לפרי־אורדר ←</Link>
           </div>
-          <div className="d3-stage d3-pics"><img src="/img/raw-tee.jpg" alt="RAW TEE מקדימה" /><img src="/img/raw-tee-back.jpg" alt="RAW TEE מאחורה עם TWO LINES. ONE HEART." /></div>
+          <div className="d3-stage"><img className="d3-hero" src="/img/slash-collection.jpg" alt="SLASH TEE בשלושה צבעים, מקדימה ומאחורה" /></div>
         </div>
       </section>
 

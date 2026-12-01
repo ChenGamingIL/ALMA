@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 
-export default function Gallery({ images, alt, badge }: { images: string[]; alt: string; badge?: string }) {
+export default function Gallery({ images, alt, badge, contain }: { images: string[]; alt: string; badge?: string; contain?: boolean }) {
   const [i, setI] = useState(0);
   return (
-    <div className="gal">
+    <div className={contain ? "gal contain" : "gal"}>
       <div className="gal-main">
         <img src={images[i]} alt={`${alt} · תמונה ${i + 1}`} />
         {badge && <span className="badge">{badge}</span>}

@@ -32,7 +32,7 @@ export function Options({ p, big }: { p: Product; big?: boolean }) {
 export default function ProductCard({ p }: { p: Product }) {
   return (
     <article className="card">
-      <Link href={`/product/${p.id}`} className="ph" aria-label={p.name}>
+      <Link href={`/product/${p.id}`} className={p.fit === "contain" ? "ph contain" : "ph"} aria-label={p.name}>
         <img src={p.image} alt={`${p.name} של ALMA`} loading="lazy" />
         {p.hover && <img className="alt" src={p.hover} alt="" loading="lazy" />}
         {p.badge && <span className="badge">{p.badge}</span>}
