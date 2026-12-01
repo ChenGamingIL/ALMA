@@ -92,20 +92,19 @@ export const products: Product[] = [
     price: 0,
     regular: 129,
     launch: 109,
-    image: "/img/slash-grey-front.jpg",
-    hover: "/img/slash-grey-back.jpg",
-    gallery: ["/img/slash-grey-front.jpg", "/img/slash-grey-back.jpg", "/img/slash-white-front.jpg", "/img/slash-white-back.jpg", "/img/slash-black-front.jpg", "/img/slash-black-back.jpg", "/img/slash-collection.jpg"],
+    image: "/img/slash-grey-model-front.jpg",
+    hover: "/img/slash-grey-model-back.jpg",
+    gallery: ["/img/slash-grey-model-front.jpg", "/img/slash-grey-model-side.jpg", "/img/slash-grey-model-back.jpg", "/img/slash-collection.jpg"],
     colorGallery: {
-      "אפור דהוי": ["/img/slash-grey-front.jpg", "/img/slash-grey-back.jpg", "/img/slash-collection.jpg"],
-      "לבן": ["/img/slash-white-front.jpg", "/img/slash-white-back.jpg", "/img/slash-collection.jpg"],
-      "שחור": ["/img/slash-black-front.jpg", "/img/slash-black-back.jpg", "/img/slash-collection.jpg"],
+      "אפור דהוי": ["/img/slash-grey-model-front.jpg", "/img/slash-grey-model-side.jpg", "/img/slash-grey-model-back.jpg", "/img/slash-collection.jpg"],
+      "לבן": ["/img/slash-white-model-front.jpg", "/img/slash-white-model-side.jpg", "/img/slash-white-model-back.jpg", "/img/slash-collection.jpg"],
+      "שחור": ["/img/slash-black-model-front.jpg", "/img/slash-black-model-side.jpg", "/img/slash-black-model-back.jpg", "/img/slash-collection.jpg"],
     },
     badge: "DROP 02",
     colors: [{ name: "אפור דהוי", hex: "#4a4a4a" }, { name: "לבן", hex: "#ECECEA" }, { name: "שחור", hex: "#111111" }],
     photoColor: "אפור דהוי",
     sizes: ["S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 240 גרם", "גזרה בוקסית עם כתף נמוכה", "הדפס קווים על כל הבד", "סמל קטן בחזה וגדול על הגב", "פרי־אורדר · משלוח בעוד 4–6 שבועות"],
-    fit: "contain",
   },
   {
     id: "raw-tee",
@@ -161,5 +160,9 @@ export function imageFor(p: Product, color: string): string {
 export const hasPhotos = (p: Product, color: string) => !!photosFor(p, color);
 /** The colour a product opens with: the first one that has photos. */
 export const firstColor = (p: Product) => (p.colors.find((c) => hasPhotos(p, c.name)) ?? p.colors[0]).name;
+
+// Only offer colours we can show: a colour appears once it has photos
+// (add them to colorGallery), so the picked swatch always matches the photo.
+for (const p of products) p.colors = p.colors.filter((c) => hasPhotos(p, c.name));
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);

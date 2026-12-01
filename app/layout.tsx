@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/config";
 import { CartProvider } from "@/components/CartProvider";
 import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
@@ -9,9 +10,11 @@ import Intro from "@/components/Intro";
 import Effects from "@/components/Effects";
 
 export const metadata: Metadata = {
-  title: "ALMA · Two lines. One heart.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "ALMA · Two lines. One heart.", template: "%s" },
   description: "ALMA · בגדי בייסיק 100% כותנה עם רקמת //♥. שני קווים. לב אחד.",
-  openGraph: { title: "ALMA · Two lines. One heart.", images: ["/img/hero.jpg"], locale: "he_IL" },
+  openGraph: { title: "ALMA · Two lines. One heart.", images: ["/img/hero.jpg"], locale: "he_IL", type: "website" },
+  alternates: { canonical: "/" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0a0a0a" };
 

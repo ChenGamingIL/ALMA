@@ -19,7 +19,12 @@ export function Options({ p, big, color: cardColor, setColor: setCardColor }: {
       <div className="opts" aria-label="צבע">
         {p.colors.map((c) => (
           <button key={c.name} className="sw" aria-pressed={color === c.name} aria-label={c.name} title={c.name}
-            style={{ background: c.hex }} onClick={() => setColor(c.name)} />
+            style={{ background: c.hex }} onClick={() => {
+              setColor(c.name);
+              // on a product page, bring the photos into view so the change is seen
+              const g = big ? document.querySelector(".gal-main") : null;
+              if (g && g.getBoundingClientRect().bottom < 80) g.scrollIntoView({ behavior: "smooth", block: "start" });
+            }} />
         ))}
         <span className="small" style={{ alignSelf: "center", marginInlineStart: 6 }}>{color}</span>
       </div>

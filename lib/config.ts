@@ -9,3 +9,6 @@ export function waLink(text: string) {
   const base = WHATSAPP ? `https://wa.me/${WHATSAPP}` : "https://wa.me/";
   return `${base}?text=${encodeURIComponent(text)}`;
 }
+
+/** public address of the site, for share previews and the sitemap */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://alma-lemon.vercel.app").replace(/\/$/, "");

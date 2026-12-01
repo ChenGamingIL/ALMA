@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <section className="hero2" id="top">
         <div className="hcopy">
-          <div className="big"><Mark />ALMA</div>
+          <h1 className="big"><Mark />ALMA</h1>
           <div className="tag">TWO LINES. ONE HEART.</div>
           <p>בגדי בייסיק כבדים, 100% כותנה, עם רקמה קטנה שאומרת משהו גדול.</p>
           {LAUNCH_ACTIVE && <span className="launch">מחירי השקה · עד 20% הנחה על כל הקולקציה</span>}
