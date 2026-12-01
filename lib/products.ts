@@ -22,6 +22,8 @@ export type Product = {
   colors: Color[];
   sizes: string[];
   specs: string[];
+  /** kept in the code but not shown on the site */
+  hidden?: boolean;
   /** show images whole (wide studio shots) instead of cropping to the card */
   fit?: "contain";
 };
@@ -29,7 +31,7 @@ export type Product = {
 const BLACK = { name: "שחור", hex: "#111111" };
 const CREAM = { name: "קרם", hex: "#EFE6D6" };
 
-export const products: Product[] = [
+const allProducts: Product[] = [
   {
     id: "tee",
     name: "טישרט אוברסייז",
@@ -108,6 +110,7 @@ export const products: Product[] = [
   },
   {
     id: "raw-tee",
+    hidden: true, // taken off the site 1.12 at Chen's request
     name: "RAW TEE",
     short: "צווארון V · קצוות קרועים · כתובת על הגב",
     description:
@@ -142,6 +145,8 @@ export const products: Product[] = [
     specs: ["2 טישרטים 240 גרם", "אריזת מתנה", "כרטיס Two lines. One heart."],
   },
 ];
+
+export const products = allProducts.filter((p) => !p.hidden);
 
 export const LAUNCH_ACTIVE = Date.now() < new Date(`${LAUNCH_SALE_UNTIL}T23:59:59+02:00`).getTime();
 for (const p of products) {
