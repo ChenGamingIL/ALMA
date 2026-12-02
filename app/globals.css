@@ -309,3 +309,8 @@ html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
 .filters button{font:inherit;font-size:15px;padding:9px 18px;border-radius:999px;border:1px solid #c9c2b6;background:transparent;color:#111;cursor:pointer}
 .filters button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
 @media(max-width:800px){.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 4px}.filters button{flex:0 0 auto}}
+.coupon{margin-top:16px;display:grid;gap:6px}
+.coupon input{flex:1;min-width:0;padding:10px 12px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;letter-spacing:.05em}
+.coupon .btn{padding:10px 16px}
+.coupon .ok-msg{color:#2e7d32;margin:0}
+.coupon .err{margin:0}

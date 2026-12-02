@@ -12,3 +12,12 @@ export function waLink(text: string) {
 
 /** public address of the site, for share previews and the sitemap */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://alma-lemon.vercel.app").replace(/\/$/, "");
+
+/** discount codes: percent off the items (not shipping), until the given date (exclusive). Keep in sync with place_order in supabase/schema.sql */
+export const COUPONS: Record<string, { pct: number; until: string }> = {
+  SECONDLINE: { pct: 10, until: "2027-01-08T00:00:00+02:00" },
+};
+export function couponPct(code: string) {
+  const c = COUPONS[code.trim().toUpperCase()];
+  return c && Date.now() < Date.parse(c.until) ? c.pct : 0;
+}

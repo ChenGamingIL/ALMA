@@ -72,6 +72,10 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- discount codes (one use per phone number)
+alter table public.orders add column if not exists coupon text;
+alter table public.orders add column if not exists discount int not null default 0;
+
 -- place an order (works for guests too) and return its number.
 -- prices are re-checked here so nobody can change them in the browser.
 create or replace function public.place_order(o jsonb) returns bigint
@@ -81,6 +85,9 @@ declare
   price_list jsonb := case when now() < '2027-01-08 00:00:00+02' then '{"tee":79,"hoodie":179,"cap":59,"couple-set":139,"raw-tee":109,"slash-tee":109,"pleated-trousers":239,"wool-jacket":429,"varsity-jacket":559,"track-pants":219,"knit-polo":239,"stripe-crew":189}'::jsonb
                            else '{"tee":99,"hoodie":219,"cap":79,"couple-set":179,"raw-tee":129,"slash-tee":129,"pleated-trousers":279,"wool-jacket":499,"varsity-jacket":649,"track-pants":249,"knit-polo":279,"stripe-crew":219}'::jsonb end;
   it jsonb; sub int := 0; ship int; new_id bigint;
+  code text := upper(trim(coalesce(o->>'coupon', '')));
+  pct int := 0; disc int := 0;
+  ph text := regexp_replace(coalesce(o->>'phone', ''), '\D', '', 'g');
 begin
   for it in select * from jsonb_array_elements(o->'items') loop
     if price_list->>(it->>'id') is null then raise exception 'unknown product'; end if;
@@ -88,8 +95,17 @@ begin
   end loop;
   if sub = 0 then raise exception 'empty order'; end if;
   ship := case when sub >= 299 then 0 else 29 end;
-  insert into orders (user_id, customer_name, phone, email, city, address, notes, items, subtotal, shipping, total)
-  values (auth.uid(), o->>'name', o->>'phone', o->>'email', o->>'city', o->>'address', o->>'notes', o->'items', sub, ship, sub + ship)
+  -- discount codes. Keep in sync with COUPONS in lib/config.ts
+  if code <> '' then
+    pct := case when code = 'SECONDLINE' and now() < '2027-01-08 00:00:00+02' then 10 else 0 end;
+    if pct = 0 then raise exception 'bad coupon'; end if;
+    if exists (select 1 from orders where coupon = code and regexp_replace(coalesce(phone, ''), '\D', '', 'g') = ph) then
+      raise exception 'coupon used';
+    end if;
+    disc := round(sub * pct / 100.0);
+  end if;
+  insert into orders (user_id, customer_name, phone, email, city, address, notes, items, subtotal, shipping, total, coupon, discount)
+  values (auth.uid(), o->>'name', o->>'phone', o->>'email', o->>'city', o->>'address', o->>'notes', o->'items', sub, ship, sub - disc + ship, nullif(code, ''), disc)
   returning id into new_id;
   return new_id;
 end; $$;
