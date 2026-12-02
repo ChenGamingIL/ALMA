@@ -45,6 +45,11 @@ const allProducts: Product[] = [
     launch: 79,
     image: "/img/tee-model.jpg",
     gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/d-label.jpg"],
+    colorGallery: {
+      "אפור": ["/img/tee-grey-m-front.jpg", "/img/tee-grey-m-side.jpg", "/img/tee-grey-m-back.jpg", "/img/tee-grey-w-front.jpg", "/img/tee-grey-w-side.jpg", "/img/tee-grey-w-back.jpg"],
+      "לבן": ["/img/tee-white-m-front.jpg", "/img/tee-white-m-side.jpg", "/img/tee-white-m-back.jpg", "/img/tee-white-w-front.jpg", "/img/tee-white-w-side.jpg", "/img/tee-white-w-back.jpg"],
+      "קרם": ["/img/tee-cream-m-front.jpg", "/img/tee-cream-m-side.jpg", "/img/tee-cream-m-back.jpg", "/img/tee-cream-w-front.jpg", "/img/tee-cream-w-side.jpg", "/img/tee-cream-w-back.jpg"],
+    },
     badge: "חדש",
     colors: [BLACK, GREY, WHITE, CREAM],
     photoColor: BLACK.name,
@@ -62,6 +67,10 @@ const allProducts: Product[] = [
     launch: 179,
     image: "/img/hoodie-model.jpg",
     gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg"],
+    colorGallery: {
+      "שחור": ["/img/hoodie-black-m-front.jpg", "/img/hoodie-black-m-side.jpg", "/img/hoodie-black-m-back.jpg", "/img/hoodie-black-w-front.jpg", "/img/hoodie-black-w-side.jpg", "/img/hoodie-black-w-back.jpg"],
+      "לבן": ["/img/hoodie-white-m-front.jpg", "/img/hoodie-white-m-side.jpg", "/img/hoodie-white-m-back.jpg", "/img/hoodie-white-w-front.jpg", "/img/hoodie-white-w-side.jpg", "/img/hoodie-white-w-back.jpg"],
+    },
     badge: "הכי נמכר",
     colors: [CREAM, BLACK, WHITE],
     photoColor: CREAM.name,
@@ -167,7 +176,7 @@ export const firstColor = (p: Product) => (p.colors.find((c) => hasPhotos(p, c.n
 
 // Only offer colours we can show: a colour appears once it has photos
 // (add them to colorGallery), so the picked swatch always matches the photo.
-// Waiting for photos (1.12): tee grey/white/cream, hoodie black/white, cap cream.
+// Waiting for photos: cap cream.
 for (const p of products) p.colors = p.colors.filter((c) => hasPhotos(p, c.name));
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
