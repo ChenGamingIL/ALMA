@@ -190,7 +190,6 @@ const allProducts: Product[] = [
   {
     id: "wool-jacket",
     style: "outer",
-    hidden: true, // waiting for model photos (see /mnt/project-files/alma/photos/drop03-prompts.md)
     name: "ז'קט צמר עם פיפינג",
     short: "צמר שחור · שני קווי פיפינג קרם",
     description: "ז'קט קצר מצמר עם רוכסן, ושני קווי פיפינג בצבע קרם לכל האורך. רקמת //♥ בחזה.",
@@ -208,7 +207,6 @@ const allProducts: Product[] = [
   {
     id: "varsity-jacket",
     style: "outer",
-    hidden: true,
     name: "ז'קט וארסיטי",
     short: "צמר ושרוולי עור · לב על הגב",
     description: "ז'קט וארסיטי שחור עם שרוולי עור, פיפינג קרם מקדימה, ושני קווים שיורדים לאורך הגב אל לב.",
@@ -226,7 +224,6 @@ const allProducts: Product[] = [
   {
     id: "track-pants",
     style: "street",
-    hidden: true,
     name: "מכנסי פסים",
     short: "שחור · שני פסי קרם בצד",
     description: "מכנסיים ישרים עם קפל מקדימה ושני פסים בצבע קרם לאורך הצד. רקמת //♥ קטנה ליד הסיומת.",
@@ -244,7 +241,6 @@ const allProducts: Product[] = [
   {
     id: "knit-polo",
     style: "knit",
-    hidden: true,
     name: "פולו סרוג",
     short: "שחור · צווארון קרם · פסים בשוליים",
     description: "סוודר פולו סרוג עם צווארון פתוח בצבע קרם, ושני פסים בשרוולים ובשוליים.",
@@ -252,7 +248,7 @@ const allProducts: Product[] = [
     regular: 279,
     launch: 239,
     image: "/img/knit-polo-m-front.jpg",
-    gallery: ["/img/knit-polo-m-front.jpg", "/img/knit-polo-m-side.jpg", "/img/knit-polo-m-back.jpg", "/img/knit-polo-w-front.jpg", "/img/knit-polo-w-side.jpg", "/img/knit-polo-w-back.jpg"],
+    gallery: ["/img/knit-polo-m-front.jpg", "/img/knit-polo-m-side.jpg", "/img/knit-polo-m-back.jpg"],
     badge: "DROP 03",
     colors: [BLACK],
     photoColor: BLACK.name,
