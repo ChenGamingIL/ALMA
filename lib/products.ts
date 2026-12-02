@@ -30,6 +30,8 @@ export type Product = {
 
 const BLACK = { name: "שחור", hex: "#111111" };
 const CREAM = { name: "קרם", hex: "#EFE6D6" };
+const WHITE = { name: "לבן", hex: "#F7F7F5" };
+const GREY = { name: "אפור", hex: "#8a8a88" };
 
 const allProducts: Product[] = [
   {
@@ -44,7 +46,7 @@ const allProducts: Product[] = [
     image: "/img/tee-model.jpg",
     gallery: ["/img/tee-model.jpg", "/img/tee.jpg", "/img/d-embroidery.jpg", "/img/d-label.jpg"],
     badge: "חדש",
-    colors: [BLACK, CREAM],
+    colors: [BLACK, GREY, WHITE, CREAM],
     photoColor: BLACK.name,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 240 גרם", "גזרה אוברסייז", "רקמה, לא הדפס", "תווית צוואר רקומה"],
@@ -61,7 +63,7 @@ const allProducts: Product[] = [
     image: "/img/hoodie-model.jpg",
     gallery: ["/img/hoodie-model.jpg", "/img/hoodie.jpg", "/img/d-string.jpg"],
     badge: "הכי נמכר",
-    colors: [CREAM, BLACK],
+    colors: [CREAM, BLACK, WHITE],
     photoColor: CREAM.name,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     specs: ["100% כותנה, 400 גרם", "פנים מוברש", "כיס קנגורו", "רקמה בחזה ובשרוול"],
@@ -165,6 +167,7 @@ export const firstColor = (p: Product) => (p.colors.find((c) => hasPhotos(p, c.n
 
 // Only offer colours we can show: a colour appears once it has photos
 // (add them to colorGallery), so the picked swatch always matches the photo.
+// Waiting for photos (1.12): tee grey/white/cream, hoodie black/white, cap cream.
 for (const p of products) p.colors = p.colors.filter((c) => hasPhotos(p, c.name));
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
