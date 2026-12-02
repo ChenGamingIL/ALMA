@@ -38,14 +38,19 @@ alter table public.orders enable row level security;
 alter table public.waitlist enable row level security;
 
 -- profiles: each user sees and edits only their own row
+drop policy if exists "own profile read" on public.profiles;
 create policy "own profile read" on public.profiles for select using (auth.uid() = id);
+drop policy if exists "own profile write" on public.profiles;
 create policy "own profile write" on public.profiles for insert with check (auth.uid() = id);
+drop policy if exists "own profile update" on public.profiles;
 create policy "own profile update" on public.profiles for update using (auth.uid() = id);
 
 -- orders: placed only through place_order() below; logged-in users see their own orders
+drop policy if exists "own orders read" on public.orders;
 create policy "own orders read" on public.orders for select using (auth.uid() = user_id);
 
 -- waitlist: anyone can join, nobody can read from the site
+drop policy if exists "join waitlist" on public.waitlist;
 create policy "join waitlist" on public.waitlist for insert with check (true);
 
 -- create the profile automatically when someone signs up
@@ -63,6 +68,7 @@ begin
   return new;
 end; $$;
 
+drop trigger if exists on_auth_user_created on auth.users;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
