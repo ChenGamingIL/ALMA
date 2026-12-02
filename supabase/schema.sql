@@ -97,7 +97,7 @@ begin
   ship := case when sub >= 299 then 0 else 29 end;
   -- discount codes. Keep in sync with COUPONS in lib/config.ts
   if code <> '' then
-    pct := case when code = 'SECONDLINE' and now() < '2027-01-08 00:00:00+02' then 10 else 0 end;
+    pct := case when code = 'SECONDLINE' and now() < '2027-01-08 00:00:00+02' then 15 else 0 end;
     if pct = 0 then raise exception 'bad coupon'; end if;
     if exists (select 1 from orders where coupon = code and regexp_replace(coalesce(phone, ''), '\D', '', 'g') = ph) then
       raise exception 'coupon used';

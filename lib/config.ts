@@ -15,7 +15,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://alma-lemon
 
 /** discount codes: percent off the items (not shipping), until the given date (exclusive). Keep in sync with place_order in supabase/schema.sql */
 export const COUPONS: Record<string, { pct: number; until: string }> = {
-  SECONDLINE: { pct: 10, until: "2027-01-08T00:00:00+02:00" },
+  SECONDLINE: { pct: 15, until: "2027-01-08T00:00:00+02:00" },
 };
 export function couponPct(code: string) {
   const c = COUPONS[code.trim().toUpperCase()];
