@@ -296,7 +296,10 @@ html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
 .gal-note{position:absolute;inset-inline:12px;bottom:12px;background:rgba(17,17,17,.82);color:#F7F3EC;font-size:14px;padding:8px 12px;border-radius:10px;text-align:center}
 
 /* phone: show the whole garment instead of a tight crop */
+/* product cards: same shape as the photos, so nothing important is cut */
+.card .ph:not(.contain){aspect-ratio:9/10}
+.card .ph:not(.contain) img{object-fit:cover;object-position:50% 20%}
 @media(max-width:800px){
-  .ph:not(.contain),.gal:not(.contain) .gal-main{aspect-ratio:25/26}
-  .ph:not(.contain) img,.gal:not(.contain) .gal-main img{object-fit:contain}
+  .gal:not(.contain) .gal-main{aspect-ratio:25/26}
+  .gal:not(.contain) .gal-main img{object-fit:contain}
 }
