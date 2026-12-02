@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { products, getProduct, LAUNCH_ACTIVE } from "@/lib/products";
-import ProductCard from "@/components/ProductCard";
+import ShopGrid from "@/components/ShopGrid";
 import Countdown from "@/components/Countdown";
 import DetailsScroller from "@/components/DetailsScroller";
 import { Mark } from "@/components/Mark";
@@ -8,7 +8,7 @@ import Marquee from "@/components/Marquee";
 import SecondLine from "@/components/SecondLine";
 
 export default function Home() {
-  const singles = products.filter((p) => p.id !== "couple-set" && p.badge !== "DROP 02");
+  const singles = products.filter((p) => p.id !== "couple-set");
   const set = getProduct("couple-set")!;
   return (
     <>
@@ -33,7 +33,7 @@ export default function Home() {
             <div><span className="eyebrow">THE ONE COLLECTION</span><h2>הקולקציה</h2></div>
             <p className="small">{LAUNCH_ACTIVE ? "מחירי השקה לזמן מוגבל · כל הפריטים 100% כותנה" : "כל הפריטים 100% כותנה עם רקמת //♥"}</p>
           </div>
-          <div className="grid" data-reveal>{singles.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          <div data-reveal><ShopGrid items={singles} /></div>
         </div>
       </section>
 

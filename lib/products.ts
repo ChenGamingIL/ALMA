@@ -1,6 +1,15 @@
 import { LAUNCH_SALE_UNTIL } from "./config";
 
 export type Color = { name: string; hex: string };
+export type Style = "basics" | "street" | "tailored" | "knit" | "outer";
+/** filter chips on the home page, in this order */
+export const STYLES: { id: Style; label: string }[] = [
+  { id: "basics", label: "בייסיק" },
+  { id: "street", label: "סטריט" },
+  { id: "tailored", label: "מחויט" },
+  { id: "knit", label: "סריגים" },
+  { id: "outer", label: "ז'קטים" },
+];
 export type Product = {
   id: string;
   name: string;
@@ -22,6 +31,7 @@ export type Product = {
   colors: Color[];
   sizes: string[];
   specs: string[];
+  style: Style;
   /** kept in the code but not shown on the site */
   hidden?: boolean;
   /** show images whole (wide studio shots) instead of cropping to the card */
@@ -36,6 +46,7 @@ const GREY = { name: "אפור", hex: "#8a8a88" };
 const allProducts: Product[] = [
   {
     id: "tee",
+    style: "basics",
     name: "טישרט אוברסייז",
     short: "100% כותנה 240 גרם · רקמה בחזה",
     description:
@@ -58,6 +69,7 @@ const allProducts: Product[] = [
   },
   {
     id: "hoodie",
+    style: "basics",
     name: "הודי אוברסייז",
     short: "100% כותנה 400 גרם · פנים מוברש",
     description:
@@ -79,6 +91,7 @@ const allProducts: Product[] = [
   },
   {
     id: "cap",
+    style: "basics",
     name: "כובע מצחייה",
     short: "100% כותנה · רקמה מלפנים",
     description: "כובע Dad cap רך עם רקמת //♥ מלפנים ואבזם מתכוונן מאחור.",
@@ -95,6 +108,7 @@ const allProducts: Product[] = [
   },
   {
     id: "slash-tee",
+    style: "street",
     name: "SLASH TEE",
     short: "בוקסי כבד · סמל גדול על הגב",
     description:
@@ -118,6 +132,7 @@ const allProducts: Product[] = [
   },
   {
     id: "raw-tee",
+    style: "street",
     hidden: true, // taken off the site 1.12 at Chen's request
     name: "RAW TEE",
     short: "צווארון V · קצוות קרועים · כתובת על הגב",
@@ -137,6 +152,7 @@ const allProducts: Product[] = [
   },
   {
     id: "couple-set",
+    style: "basics",
     name: "הסט הזוגי",
     short: "2 טישרטים, שחור וקרם · אריזת מתנה",
     description:
@@ -151,6 +167,115 @@ const allProducts: Product[] = [
     photoColor: "שחור + קרם",
     sizes: ["S+S", "M+M", "L+L", "S+M", "M+L", "L+XL"],
     specs: ["2 טישרטים 240 גרם", "אריזת מתנה", "כרטיס Two lines. One heart."],
+  },
+  // ---- DROP 03 (2.12): concept pieces. hidden until on-model photos arrive ----
+  {
+    id: "pleated-trousers",
+    style: "tailored",
+    name: "מכנסיים מחויטים רחבים",
+    short: "קפלים בחזית · פסים בחגורה",
+    description:
+      "מכנסיים רחבים עם שני קפלים מקדימה וקו גיהוץ. שני פסים שחורים בחגורה, כמו שני הקווים של הסמל, ופיפינג שחור בכיסים האחוריים.",
+    price: 0,
+    regular: 279,
+    launch: 239,
+    image: "/img/trousers-cream-m-front.jpg",
+    gallery: ["/img/trousers-cream-m-front.jpg", "/img/trousers-cream-m-side.jpg", "/img/trousers-cream-m-back.jpg"],
+    badge: "DROP 03",
+    colors: [CREAM],
+    photoColor: CREAM.name,
+    sizes: ["28", "30", "32", "34", "36"],
+    specs: ["גזרה רחבה עם קפלים", "פסים בחגורה", "פיפינג בכיסים האחוריים", "רקמת //♥ ליד הכיס"],
+  },
+  {
+    id: "wool-jacket",
+    style: "outer",
+    hidden: true, // waiting for model photos (see /mnt/project-files/alma/photos/drop03-prompts.md)
+    name: "ז'קט צמר עם פיפינג",
+    short: "צמר שחור · שני קווי פיפינג קרם",
+    description: "ז'קט קצר מצמר עם רוכסן, ושני קווי פיפינג בצבע קרם לכל האורך. רקמת //♥ בחזה.",
+    price: 0,
+    regular: 499,
+    launch: 429,
+    image: "/img/wool-jacket-m-front.jpg",
+    gallery: ["/img/wool-jacket-m-front.jpg", "/img/wool-jacket-m-side.jpg", "/img/wool-jacket-m-back.jpg", "/img/wool-jacket-w-front.jpg", "/img/wool-jacket-w-side.jpg", "/img/wool-jacket-w-back.jpg"],
+    badge: "DROP 03",
+    colors: [BLACK],
+    photoColor: BLACK.name,
+    sizes: ["S", "M", "L", "XL"],
+    specs: ["צמר מעורב", "רוכסן מתכת", "פיפינג קרם", "רקמת //♥ בחזה"],
+  },
+  {
+    id: "varsity-jacket",
+    style: "outer",
+    hidden: true,
+    name: "ז'קט וארסיטי",
+    short: "צמר ושרוולי עור · לב על הגב",
+    description: "ז'קט וארסיטי שחור עם שרוולי עור, פיפינג קרם מקדימה, ושני קווים שיורדים לאורך הגב אל לב.",
+    price: 0,
+    regular: 649,
+    launch: 559,
+    image: "/img/varsity-m-front.jpg",
+    gallery: ["/img/varsity-m-front.jpg", "/img/varsity-m-side.jpg", "/img/varsity-m-back.jpg", "/img/varsity-w-front.jpg", "/img/varsity-w-side.jpg", "/img/varsity-w-back.jpg"],
+    badge: "DROP 03",
+    colors: [BLACK],
+    photoColor: BLACK.name,
+    sizes: ["S", "M", "L", "XL"],
+    specs: ["גוף צמר, שרוולי עור", "כפתורי לחיצה", "שני קווים ולב על הגב"],
+  },
+  {
+    id: "track-pants",
+    style: "street",
+    hidden: true,
+    name: "מכנסי פסים",
+    short: "שחור · שני פסי קרם בצד",
+    description: "מכנסיים ישרים עם קפל מקדימה ושני פסים בצבע קרם לאורך הצד. רקמת //♥ קטנה ליד הסיומת.",
+    price: 0,
+    regular: 249,
+    launch: 219,
+    image: "/img/track-pants-m-front.jpg",
+    gallery: ["/img/track-pants-m-front.jpg", "/img/track-pants-m-side.jpg", "/img/track-pants-m-back.jpg", "/img/track-pants-w-front.jpg", "/img/track-pants-w-side.jpg", "/img/track-pants-w-back.jpg"],
+    badge: "DROP 03",
+    colors: [BLACK],
+    photoColor: BLACK.name,
+    sizes: ["S", "M", "L", "XL"],
+    specs: ["גזרה ישרה", "שני פסים בצד", "רקמת //♥ בסיומת"],
+  },
+  {
+    id: "knit-polo",
+    style: "knit",
+    hidden: true,
+    name: "פולו סרוג",
+    short: "שחור · צווארון קרם · פסים בשוליים",
+    description: "סוודר פולו סרוג עם צווארון פתוח בצבע קרם, ושני פסים בשרוולים ובשוליים.",
+    price: 0,
+    regular: 279,
+    launch: 239,
+    image: "/img/knit-polo-m-front.jpg",
+    gallery: ["/img/knit-polo-m-front.jpg", "/img/knit-polo-m-side.jpg", "/img/knit-polo-m-back.jpg", "/img/knit-polo-w-front.jpg", "/img/knit-polo-w-side.jpg", "/img/knit-polo-w-back.jpg"],
+    badge: "DROP 03",
+    colors: [BLACK],
+    photoColor: BLACK.name,
+    sizes: ["S", "M", "L", "XL"],
+    specs: ["סריג כותנה", "צווארון פולו קרם", "פסים בשרוולים ובשוליים"],
+  },
+  {
+    id: "stripe-crew",
+    style: "basics",
+    hidden: true,
+    name: "סווטשירט פס",
+    short: "קרם · פס שחור לאורך השרוול",
+    description: "סווטשירט קרם כבד עם שני קווים שחורים לאורך השרוול, ורקמת //♥ בחזה.",
+    price: 0,
+    regular: 219,
+    launch: 189,
+    image: "/img/stripe-crew-m-front.jpg",
+    gallery: ["/img/stripe-crew-m-front.jpg", "/img/stripe-crew-m-side.jpg", "/img/stripe-crew-m-back.jpg", "/img/stripe-crew-w-front.jpg", "/img/stripe-crew-w-side.jpg", "/img/stripe-crew-w-back.jpg"],
+    badge: "DROP 03",
+    colors: [CREAM],
+    photoColor: CREAM.name,
+    sizes: ["XS", "S", "M", "L", "XL"],
+    specs: ["100% כותנה, 400 גרם", "פס לאורך השרוול", "רקמת //♥ בחזה"],
   },
 ];
 

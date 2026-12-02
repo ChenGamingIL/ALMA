@@ -78,8 +78,8 @@ create or replace function public.place_order(o jsonb) returns bigint
 language plpgsql security definer set search_path = public as $$
 declare
   -- launch prices until 2027-01-07 (Israel time), then regular prices. Keep in sync with lib/products.ts
-  price_list jsonb := case when now() < '2027-01-08 00:00:00+02' then '{"tee":79,"hoodie":179,"cap":59,"couple-set":139,"raw-tee":109,"slash-tee":109}'::jsonb
-                           else '{"tee":99,"hoodie":219,"cap":79,"couple-set":179,"raw-tee":129,"slash-tee":129}'::jsonb end;
+  price_list jsonb := case when now() < '2027-01-08 00:00:00+02' then '{"tee":79,"hoodie":179,"cap":59,"couple-set":139,"raw-tee":109,"slash-tee":109,"pleated-trousers":239,"wool-jacket":429,"varsity-jacket":559,"track-pants":219,"knit-polo":239,"stripe-crew":189}'::jsonb
+                           else '{"tee":99,"hoodie":219,"cap":79,"couple-set":179,"raw-tee":129,"slash-tee":129,"pleated-trousers":279,"wool-jacket":499,"varsity-jacket":649,"track-pants":249,"knit-polo":279,"stripe-crew":219}'::jsonb end;
   it jsonb; sub int := 0; ship int; new_id bigint;
 begin
   for it in select * from jsonb_array_elements(o->'items') loop
