@@ -314,3 +314,14 @@ html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(36px)}
 .coupon .btn{padding:10px 16px}
 .coupon .ok-msg{color:#2e7d32;margin:0}
 .coupon .err{margin:0}
+/* waitlist page */
+.wl .wlperks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wl .wlperks div{border:1px solid #3a3a3a;padding:12px;display:flex;flex-direction:column;gap:2px}
+.wl .wlperks b{font-size:24px;font-weight:800;color:var(--cr)}
+.wl .wlperks strong{font-size:14px}
+.wl .wlperks span{font-size:12px;color:var(--mute)}
+.wl .wlform form{display:flex;flex-direction:column;gap:4px;max-width:420px}
+.wl .wlform .btn{margin-top:14px}
+@media (max-width:820px){.wl{grid-template-columns:1fr}.wl .pic{order:-1;max-height:56vh;overflow:hidden}.wl .wlperks{grid-template-columns:1fr}}
+body:has(.wl) footer .fgrid > form{display:none}
+@media (max-width:820px){.wl .pic{height:56vh}}
